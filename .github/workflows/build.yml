@@ -1,0 +1,41 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B /tmp/precision-tests -DPRECISION_TESTS_ONLY=ON
+      - run: cmake --build /tmp/precision-tests
+      - run: ctest --test-dir /tmp/precision-tests --output-on-failure
+  mod:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: Win64
+          - os: macos-latest
+            target: MacOS
+          - os: ubuntu-latest
+            target: Android64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build GD 2.2091 mod with Geode 6.1.0
+        uses: geode-sdk/build-geode-mod@dce36b35e1c3d9d8af92347760b12eba3caf4004
+        id: build
+        with:
+          sdk: given
+          target: ${{ matrix.target }}
+          bindings-ref: 5f2cf607ca25459f3b4ddafdea8d825b2362e8a9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision-lens-${{ matrix.target }}
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error

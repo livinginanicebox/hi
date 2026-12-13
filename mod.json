@@ -1,0 +1,41 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "nicebox.precision_lens",
+  "name": "Precision Lens",
+  "version": "v1.0.0",
+  "developer": "nicebox",
+  "description": "Scans played levels, compares structural demand, and measures click/release consistency against your completed runs.",
+  "settings": {
+    "show-hud": {
+      "name": "Show timing HUD",
+      "type": "bool",
+      "default": true
+    },
+    "tolerance-ms": {
+      "name": "Consistency tolerance (ms)",
+      "description": "User-selected scoring tolerance, NOT a measured survivable timing window.",
+      "type": "int",
+      "default": 25,
+      "min": 5,
+      "max": 150
+    },
+    "save-reference": {
+      "name": "Learn completed runs",
+      "description": "Save the first full normal-mode completion as a timing reference. No input playback or automation.",
+      "type": "bool",
+      "default": true
+    },
+    "replace-reference": {
+      "name": "Replace next reference",
+      "description": "The next eligible completion replaces that level's saved reference. Automatically switches off afterward.",
+      "type": "bool",
+      "default": false
+    }
+  }
+}
