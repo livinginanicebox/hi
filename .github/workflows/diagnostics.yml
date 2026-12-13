@@ -20,8 +20,8 @@ jobs:
           for i,line in enumerate(s):
               if re.search(r'error:|CMake Error|error C[0-9]|FAILED:|Error at|error\[|Error:|fatal error|does not exist',line,re.I):
                   selected.update(range(max(0,i-3),min(len(s),i+12)))
-          rows=[s[i] for i in sorted(selected)] if selected else s[-120:]
-          for offset in range(0,len(rows),35):
-              text='\n'.join(rows[offset:offset+35]).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+          rows=[s[i][:450] for i in sorted(selected)] if selected else [v[:450] for v in s[-120:]]
+          for offset in range(0,len(rows),8):
+              text='\n'.join(rows[offset:offset+8]).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
               print('::warning title=Native build diagnostics::'+text)
           PY

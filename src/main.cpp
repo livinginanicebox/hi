@@ -203,7 +203,8 @@ class $modify(PrecisionPlayLayer, PlayLayer) {
 
 class $modify(PrecisionInput, GJBaseGameLayer) {
     void handleButton(bool down, int button, bool isPlayer1) {
-        if (session.owner == this && session.recording && button == 1 && !session.ended) {
+        if (static_cast<GJBaseGameLayer*>(session.owner) == static_cast<GJBaseGameLayer*>(this) &&
+            session.recording && button == 1 && !session.ended) {
             auto* layer = session.owner;
             int player = isPlayer1 ? 0 : 1;
             auto* p = isPlayer1 ? m_player1 : m_player2;
