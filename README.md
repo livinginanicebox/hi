@@ -34,6 +34,16 @@ The database is a real, persistent, offline database populated by **your played 
 - Export/share: close GD and copy `levels-v1.db`. Import: back up your own database, then replace the file while GD is closed. Treat imported references as untrusted player data, not verified precision benchmarks. There is no merge/import UI.
 - Reset: close GD and remove `levels-v1.db` **and** `levels-v1.db.bak`. No network traffic or telemetry.
 
+## Verified compiled packages
+
+Native **Win64, macOS and Android64** packages compiled successfully with Geode 6.1.0 / GD 2.2091 in [build run 49061844684](https://github.com/livinginanicebox/hi/actions/runs/49061844684), from source commit `fb227b9`. All core tests passed in that run. Compilation does not replace in-game testing.
+
+- [Windows package](https://github.com/livinginanicebox/hi/actions/runs/49061844684/artifacts/16653709960)
+- [macOS package](https://github.com/livinginanicebox/hi/actions/runs/49061844684/artifacts/16654311884)
+- [Android64 package](https://github.com/livinginanicebox/hi/actions/runs/49061844684/artifacts/16653779553)
+
+Download the artifact ZIP, extract the `.geode` file, then use Geode's Install from File. GitHub may require sign-in, and Actions artifacts expire according to repository retention settings. Re-run the build workflow if needed. Packages remain in Actions artifact storage, not in this repository, to keep the workspace small.
+
 ## Build
 
 The repository contains source, tests and packaging configuration, **not a prebuilt binary**. Native game integration must be compiled with Geode and tested in GD on the target platform. The Linux coding sandbox does not have GD, a Geode SDK, CMake or a Windows/Android game toolchain installed.
